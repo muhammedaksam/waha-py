@@ -6826,6 +6826,211 @@
         ]
       }
     },
+    "/api/{session}/groups/{id}/participants/v2/tags": {
+      "get": {
+        "operationId": "GroupsController_getGroupParticipantTags",
+        "summary": "Get member tags",
+        "description": "Tags the participants set for themselves in the group. Only members with a tag are listed.",
+        "parameters": [
+          {
+            "name": "session",
+            "in": "path",
+            "schema": {
+              "default": "default"
+            },
+            "description": "Session name"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Group ID",
+            "schema": {
+              "example": "123123123@g.us",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/GroupParticipantTag"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "\ud83d\udc65 Groups"
+        ],
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
+    "/api/{session}/groups/{id}/participants/v2/tags/my": {
+      "get": {
+        "operationId": "GroupsController_getMyGroupParticipantTag",
+        "summary": "Get my member tag in the group",
+        "description": "Returns tag: null when you have no tag in the group.",
+        "parameters": [
+          {
+            "name": "session",
+            "in": "path",
+            "schema": {
+              "default": "default"
+            },
+            "description": "Session name"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Group ID",
+            "schema": {
+              "example": "123123123@g.us",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GroupParticipantTag"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "\ud83d\udc65 Groups"
+        ],
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      },
+      "put": {
+        "operationId": "GroupsController_setGroupMemberTag",
+        "summary": "Set my member tag in the group",
+        "description": "Sets the tag shown next to your name in the group participants list. Members can only tag themselves. Send an empty or null tag to remove it.",
+        "parameters": [
+          {
+            "name": "session",
+            "in": "path",
+            "schema": {
+              "default": "default"
+            },
+            "description": "Session name"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Group ID",
+            "schema": {
+              "example": "123123123@g.us",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GroupMemberTagRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "\ud83d\udc65 Groups"
+        ],
+        "security": [
+          {
+            "api_key": []
+          }
+        ],
+        "required": [
+          "requestBody"
+        ]
+      }
+    },
+    "/api/{session}/groups/{id}/participants/v2/tags/{participantId}": {
+      "get": {
+        "operationId": "GroupsController_getGroupParticipantTag",
+        "summary": "Get member tag of one participant",
+        "description": "Returns tag: null when the participant has no tag. Use the participant id as reported in messages and participants (@lid in most groups).",
+        "parameters": [
+          {
+            "name": "session",
+            "in": "path",
+            "schema": {
+              "default": "default"
+            },
+            "description": "Session name"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Group ID",
+            "schema": {
+              "example": "123123123@g.us",
+              "type": "string"
+            }
+          },
+          {
+            "name": "participantId",
+            "in": "path",
+            "schema": {
+              "example": "123456789@lid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GroupParticipantTag"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "\ud83d\udc65 Groups"
+        ],
+        "security": [
+          {
+            "api_key": []
+          }
+        ]
+      }
+    },
     "/api/{session}/groups/{id}/participants/add": {
       "post": {
         "operationId": "GroupsController_addParticipants",
@@ -8709,7 +8914,7 @@
   "info": {
     "title": "WAHA - WhatsApp HTTP API",
     "description": "<b>WhatsApp HTTP API</b> that you can run in a click!<br/><a href=\"/dashboard\"><b>\ud83d\udcca Dashboard</b></a><br/><br/>Learn more:<ul><li><a href=\"https://waha.devlike.pro/\" target=\"_blank\">Documentation</a></li><li><a href=\"https://waha.devlike.pro/docs/how-to/engines/#features\" target=\"_blank\">Supported features in engines</a></li><li><a href=\"https://github.com/devlikeapro/waha\" target=\"_blank\">GitHub - WAHA Core</a></li><li><a href=\"https://github.com/devlikeapro/waha-plus\" target=\"_blank\">GitHub - WAHA Plus</a></li></ul><p>Support the project and get WAHA Plus version!</p><ul><li><a href=\"https://waha.devlike.pro/docs/how-to/plus-version/\" target=\"_blank\">WAHA Plus</a></li><li><a href=\"https://patreon.com/wa_http_api/\" target=\"_blank\">Patreon</a></li><li><a href=\"https://boosty.to/wa-http-api/\" target=\"_blank\">Boosty</a></li><li><a href=\"https://portal.devlike.pro/\" target=\"_blank\">Patron Portal</a></li></ul>",
-    "version": "2026.9.2",
+    "version": "2026.10.1",
     "contact": {}
   },
   "tags": [
@@ -12482,6 +12687,16 @@
             "type": "string",
             "example": "#ff9485",
             "description": "Color in hex"
+          },
+          "type": {
+            "type": "number",
+            "example": 5,
+            "description": "WhatsApp list type. User labels: 5 CUSTOM, 4 PREDEFINED, 16 LEAD. Built-in lists: 1 UNREAD, 2 GROUPS, 3 FAVORITES and others."
+          },
+          "isActive": {
+            "type": "boolean",
+            "example": true,
+            "description": "false for lists the user turned off"
           }
         },
         "required": [
@@ -12496,6 +12711,7 @@
         "properties": {
           "name": {
             "type": "string",
+            "maxLength": 100,
             "example": "Lead",
             "description": "Label name"
           },
@@ -12842,6 +13058,46 @@
         "required": [
           "id",
           "role"
+        ]
+      },
+      "GroupParticipantTag": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "123456789@lid"
+          },
+          "tag": {
+            "type": "string",
+            "nullable": true,
+            "description": "Member tag the participant set for themselves in the group, null when none",
+            "example": "Manager"
+          },
+          "timestamp": {
+            "type": "number",
+            "nullable": true,
+            "description": "Unix timestamp of the last tag change, null when none",
+            "example": 1666943582
+          }
+        },
+        "required": [
+          "id",
+          "tag",
+          "timestamp"
+        ]
+      },
+      "GroupMemberTagRequest": {
+        "type": "object",
+        "properties": {
+          "tag": {
+            "type": "string",
+            "nullable": true,
+            "description": "Your member tag in the group. Empty or null removes it.",
+            "example": "Manager"
+          }
+        },
+        "required": [
+          "tag"
         ]
       },
       "WAHASessionPresence": {
@@ -13255,6 +13511,7 @@
               "group.v2.update",
               "group.v2.participants",
               "group.v2.participants.join-request",
+              "group.v2.participants.tag",
               "presence.update",
               "poll.vote",
               "poll.vote.failed",
@@ -13348,6 +13605,7 @@
               "group.v2.update",
               "group.v2.participants",
               "group.v2.participants.join-request",
+              "group.v2.participants.tag",
               "presence.update",
               "poll.vote",
               "poll.vote.failed",
@@ -13519,6 +13777,7 @@
               "group.v2.update",
               "group.v2.participants",
               "group.v2.participants.join-request",
+              "group.v2.participants.tag",
               "presence.update",
               "poll.vote",
               "poll.vote.failed",
@@ -13612,6 +13871,7 @@
               "group.v2.update",
               "group.v2.participants",
               "group.v2.participants.join-request",
+              "group.v2.participants.tag",
               "presence.update",
               "poll.vote",
               "poll.vote.failed",
@@ -13756,6 +14016,7 @@
               "group.v2.update",
               "group.v2.participants",
               "group.v2.participants.join-request",
+              "group.v2.participants.tag",
               "presence.update",
               "poll.vote",
               "poll.vote.failed",
@@ -13849,6 +14110,7 @@
               "group.v2.update",
               "group.v2.participants",
               "group.v2.participants.join-request",
+              "group.v2.participants.tag",
               "presence.update",
               "poll.vote",
               "poll.vote.failed",
@@ -13961,6 +14223,7 @@
               "group.v2.update",
               "group.v2.participants",
               "group.v2.participants.join-request",
+              "group.v2.participants.tag",
               "presence.update",
               "poll.vote",
               "poll.vote.failed",
@@ -14179,6 +14442,7 @@
               "group.v2.update",
               "group.v2.participants",
               "group.v2.participants.join-request",
+              "group.v2.participants.tag",
               "presence.update",
               "poll.vote",
               "poll.vote.failed",
@@ -14342,6 +14606,7 @@
               "group.v2.update",
               "group.v2.participants",
               "group.v2.participants.join-request",
+              "group.v2.participants.tag",
               "presence.update",
               "poll.vote",
               "poll.vote.failed",
@@ -14468,6 +14733,7 @@
               "group.v2.update",
               "group.v2.participants",
               "group.v2.participants.join-request",
+              "group.v2.participants.tag",
               "presence.update",
               "poll.vote",
               "poll.vote.failed",
@@ -14582,6 +14848,7 @@
               "group.v2.update",
               "group.v2.participants",
               "group.v2.participants.join-request",
+              "group.v2.participants.tag",
               "presence.update",
               "poll.vote",
               "poll.vote.failed",
@@ -14714,6 +14981,7 @@
               "group.v2.update",
               "group.v2.participants",
               "group.v2.participants.join-request",
+              "group.v2.participants.tag",
               "presence.update",
               "poll.vote",
               "poll.vote.failed",
@@ -14857,6 +15125,7 @@
               "group.v2.update",
               "group.v2.participants",
               "group.v2.participants.join-request",
+              "group.v2.participants.tag",
               "presence.update",
               "poll.vote",
               "poll.vote.failed",
@@ -14878,6 +15147,151 @@
           },
           "payload": {
             "$ref": "#/components/schemas/GroupV2ParticipantsJoinRequestEvent"
+          },
+          "me": {
+            "$ref": "#/components/schemas/MeInfo"
+          },
+          "environment": {
+            "$ref": "#/components/schemas/WAHAEnvironment"
+          }
+        },
+        "required": [
+          "id",
+          "timestamp",
+          "session",
+          "engine",
+          "event",
+          "payload",
+          "environment"
+        ]
+      },
+      "GroupParticipantId": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "123456789@lid"
+          },
+          "pn": {
+            "type": "string",
+            "nullable": true,
+            "description": "Phone number ID of the participant, if known",
+            "example": "123456789@c.us"
+          }
+        },
+        "required": [
+          "id",
+          "pn"
+        ]
+      },
+      "GroupV2ParticipantsTagEvent": {
+        "type": "object",
+        "properties": {
+          "tag": {
+            "type": "string",
+            "nullable": true,
+            "description": "The new member tag, null when removed",
+            "example": "Manager"
+          },
+          "timestamp": {
+            "type": "number",
+            "description": "Unix timestamp",
+            "example": 1666943582
+          },
+          "group": {
+            "$ref": "#/components/schemas/GroupId"
+          },
+          "participant": {
+            "$ref": "#/components/schemas/GroupParticipantId"
+          },
+          "_data": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "tag",
+          "timestamp",
+          "group",
+          "participant",
+          "_data"
+        ]
+      },
+      "WebhookGroupV2ParticipantsTag": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "evt_01aaaaaaaaaaaaaaaaaaaaaaaa",
+            "description": "Unique identifier for the event - lower case ULID format. https://github.com/ulid/spec"
+          },
+          "timestamp": {
+            "type": "number",
+            "example": 1634567890123,
+            "description": "Unix timestamp (ms) for when the event was created."
+          },
+          "session": {
+            "type": "string",
+            "example": "default"
+          },
+          "metadata": {
+            "type": "object",
+            "example": {
+              "user.id": "123",
+              "user.email": "email@example.com"
+            },
+            "description": "Metadata for the session."
+          },
+          "engine": {
+            "enum": [
+              "WEBJS",
+              "WPP",
+              "NOWEB",
+              "GOWS"
+            ],
+            "type": "string",
+            "example": "WEBJS"
+          },
+          "event": {
+            "enum": [
+              "session.status",
+              "message",
+              "message.reaction",
+              "message.any",
+              "message.ack",
+              "message.ack.group",
+              "message.waiting",
+              "message.revoked",
+              "message.edited",
+              "state.change",
+              "group.join",
+              "group.leave",
+              "group.v2.join",
+              "group.v2.leave",
+              "group.v2.update",
+              "group.v2.participants",
+              "group.v2.participants.join-request",
+              "group.v2.participants.tag",
+              "presence.update",
+              "poll.vote",
+              "poll.vote.failed",
+              "chat.archive",
+              "call.received",
+              "call.accepted",
+              "call.rejected",
+              "label.upsert",
+              "label.deleted",
+              "label.chat.added",
+              "label.chat.deleted",
+              "event.response",
+              "event.response.failed",
+              "engine.event"
+            ],
+            "type": "object",
+            "default": "group.v2.participants.tag",
+            "description": "When a participant sets or removes their member tag in a group"
+          },
+          "payload": {
+            "$ref": "#/components/schemas/GroupV2ParticipantsTagEvent"
           },
           "me": {
             "$ref": "#/components/schemas/MeInfo"
@@ -14950,6 +15364,7 @@
               "group.v2.update",
               "group.v2.participants",
               "group.v2.participants.join-request",
+              "group.v2.participants.tag",
               "presence.update",
               "poll.vote",
               "poll.vote.failed",
@@ -15134,6 +15549,7 @@
               "group.v2.update",
               "group.v2.participants",
               "group.v2.participants.join-request",
+              "group.v2.participants.tag",
               "presence.update",
               "poll.vote",
               "poll.vote.failed",
@@ -15227,6 +15643,7 @@
               "group.v2.update",
               "group.v2.participants",
               "group.v2.participants.join-request",
+              "group.v2.participants.tag",
               "presence.update",
               "poll.vote",
               "poll.vote.failed",
@@ -15340,6 +15757,7 @@
               "group.v2.update",
               "group.v2.participants",
               "group.v2.participants.join-request",
+              "group.v2.participants.tag",
               "presence.update",
               "poll.vote",
               "poll.vote.failed",
@@ -15466,6 +15884,7 @@
               "group.v2.update",
               "group.v2.participants",
               "group.v2.participants.join-request",
+              "group.v2.participants.tag",
               "presence.update",
               "poll.vote",
               "poll.vote.failed",
@@ -15559,6 +15978,7 @@
               "group.v2.update",
               "group.v2.participants",
               "group.v2.participants.join-request",
+              "group.v2.participants.tag",
               "presence.update",
               "poll.vote",
               "poll.vote.failed",
@@ -15652,6 +16072,7 @@
               "group.v2.update",
               "group.v2.participants",
               "group.v2.participants.join-request",
+              "group.v2.participants.tag",
               "presence.update",
               "poll.vote",
               "poll.vote.failed",
@@ -15745,6 +16166,7 @@
               "group.v2.update",
               "group.v2.participants",
               "group.v2.participants.join-request",
+              "group.v2.participants.tag",
               "presence.update",
               "poll.vote",
               "poll.vote.failed",
@@ -15838,6 +16260,7 @@
               "group.v2.update",
               "group.v2.participants",
               "group.v2.participants.join-request",
+              "group.v2.participants.tag",
               "presence.update",
               "poll.vote",
               "poll.vote.failed",
@@ -15959,6 +16382,7 @@
               "group.v2.update",
               "group.v2.participants",
               "group.v2.participants.join-request",
+              "group.v2.participants.tag",
               "presence.update",
               "poll.vote",
               "poll.vote.failed",
@@ -16052,6 +16476,7 @@
               "group.v2.update",
               "group.v2.participants",
               "group.v2.participants.join-request",
+              "group.v2.participants.tag",
               "presence.update",
               "poll.vote",
               "poll.vote.failed",
@@ -16232,6 +16657,7 @@
               "group.v2.update",
               "group.v2.participants",
               "group.v2.participants.join-request",
+              "group.v2.participants.tag",
               "presence.update",
               "poll.vote",
               "poll.vote.failed",
@@ -16325,6 +16751,7 @@
               "group.v2.update",
               "group.v2.participants",
               "group.v2.participants.join-request",
+              "group.v2.participants.tag",
               "presence.update",
               "poll.vote",
               "poll.vote.failed",
@@ -16433,6 +16860,7 @@
               "group.v2.update",
               "group.v2.participants",
               "group.v2.participants.join-request",
+              "group.v2.participants.tag",
               "presence.update",
               "poll.vote",
               "poll.vote.failed",
@@ -16526,6 +16954,7 @@
               "group.v2.update",
               "group.v2.participants",
               "group.v2.participants.join-request",
+              "group.v2.participants.tag",
               "presence.update",
               "poll.vote",
               "poll.vote.failed",
@@ -16620,6 +17049,7 @@
               "group.v2.update",
               "group.v2.participants",
               "group.v2.participants.join-request",
+              "group.v2.participants.tag",
               "presence.update",
               "poll.vote",
               "poll.vote.failed",
@@ -16714,6 +17144,7 @@
               "group.v2.update",
               "group.v2.participants",
               "group.v2.participants.join-request",
+              "group.v2.participants.tag",
               "presence.update",
               "poll.vote",
               "poll.vote.failed",
@@ -17010,6 +17441,26 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/WebhookGroupV2ParticipantsJoinRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Return a 200 status to indicate that the data was received successfully"
+          }
+        }
+      }
+    },
+    "group.v2.participants.tag": {
+      "post": {
+        "summary": "When a participant sets or removes their member tag in a group",
+        "deprecated": false,
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WebhookGroupV2ParticipantsTag"
               }
             }
           }

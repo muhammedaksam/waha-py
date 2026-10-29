@@ -4362,6 +4362,110 @@ class GroupsApi:
         except Exception:
             return response.text
 
+    def get_group_participant_tags(self, session: str, id: str, **kwargs: Any) -> Any:
+        """Get member tags"""
+        url = f"/api/{session}/groups/{id}/participants/v2/tags"
+        request_kwargs = {}
+        request_kwargs.update(kwargs)
+        response = self._http.request("GET", url, **request_kwargs)
+        try:
+            return response.json()
+        except Exception:
+            return response.text
+
+    async def a_get_group_participant_tags(self, session: str, id: str, **kwargs: Any) -> Any:
+        """Get member tags (async)"""
+        url = f"/api/{session}/groups/{id}/participants/v2/tags"
+        request_kwargs = {}
+        request_kwargs.update(kwargs)
+        response = await self._http.arequest("GET", url, **request_kwargs)
+        try:
+            return response.json()
+        except Exception:
+            return response.text
+
+    def get_my_group_participant_tag(self, session: str, id: str, **kwargs: Any) -> Any:
+        """Get my member tag in the group"""
+        url = f"/api/{session}/groups/{id}/participants/v2/tags/my"
+        request_kwargs = {}
+        request_kwargs.update(kwargs)
+        response = self._http.request("GET", url, **request_kwargs)
+        try:
+            return response.json()
+        except Exception:
+            return response.text
+
+    async def a_get_my_group_participant_tag(self, session: str, id: str, **kwargs: Any) -> Any:
+        """Get my member tag in the group (async)"""
+        url = f"/api/{session}/groups/{id}/participants/v2/tags/my"
+        request_kwargs = {}
+        request_kwargs.update(kwargs)
+        response = await self._http.arequest("GET", url, **request_kwargs)
+        try:
+            return response.json()
+        except Exception:
+            return response.text
+
+    def set_group_member_tag(
+        self, session: str, id: str, payload: Optional[Union[dict[str, Any], Any]] = None, **kwargs: Any
+    ) -> Any:
+        """Set my member tag in the group"""
+        url = f"/api/{session}/groups/{id}/participants/v2/tags/my"
+        request_kwargs = {}
+        if payload is not None:
+            request_kwargs["json"] = (
+                payload
+                if isinstance(payload, dict)
+                else (payload.model_dump() if hasattr(payload, "model_dump") else payload)
+            )
+        request_kwargs.update(kwargs)
+        response = self._http.request("PUT", url, **request_kwargs)
+        try:
+            return response.json()
+        except Exception:
+            return response.text
+
+    async def a_set_group_member_tag(
+        self, session: str, id: str, payload: Optional[Union[dict[str, Any], Any]] = None, **kwargs: Any
+    ) -> Any:
+        """Set my member tag in the group (async)"""
+        url = f"/api/{session}/groups/{id}/participants/v2/tags/my"
+        request_kwargs = {}
+        if payload is not None:
+            request_kwargs["json"] = (
+                payload
+                if isinstance(payload, dict)
+                else (payload.model_dump() if hasattr(payload, "model_dump") else payload)
+            )
+        request_kwargs.update(kwargs)
+        response = await self._http.arequest("PUT", url, **request_kwargs)
+        try:
+            return response.json()
+        except Exception:
+            return response.text
+
+    def get_group_participant_tag(self, session: str, id: str, participant_id: str, **kwargs: Any) -> Any:
+        """Get member tag of one participant"""
+        url = f"/api/{session}/groups/{id}/participants/v2/tags/{participant_id}"
+        request_kwargs = {}
+        request_kwargs.update(kwargs)
+        response = self._http.request("GET", url, **request_kwargs)
+        try:
+            return response.json()
+        except Exception:
+            return response.text
+
+    async def a_get_group_participant_tag(self, session: str, id: str, participant_id: str, **kwargs: Any) -> Any:
+        """Get member tag of one participant (async)"""
+        url = f"/api/{session}/groups/{id}/participants/v2/tags/{participant_id}"
+        request_kwargs = {}
+        request_kwargs.update(kwargs)
+        response = await self._http.arequest("GET", url, **request_kwargs)
+        try:
+            return response.json()
+        except Exception:
+            return response.text
+
     def add_participants(
         self, session: str, id: str, payload: Optional[Union[dict[str, Any], Any]] = None, **kwargs: Any
     ) -> Any:

@@ -24,10 +24,12 @@ from .generated.api import (
     PingApi,
     PresenceApi,
     ProfileApi,
+    ProxyApi,
     ScreenshotApi,
     ServerApi,
     ServerDebugApi,
     SessionsApi,
+    SessionsProxyApi,
     StatusApi,
     VersionApi,
 )
@@ -50,6 +52,8 @@ class WahaClient:
         self.auth = AuthApi(self._http)
         self.api_keys = ApiKeysApi(self._http)
         self.sessions = SessionsApi(self._http)
+        self.sessions_proxy = SessionsProxyApi(self._http)
+        self.proxy = ProxyApi(self._http)
         self.profile = ProfileApi(self._http)
         self.chatting = ChattingApi(self._http)
         self.chats = ChatsApi(self._http)
@@ -97,6 +101,8 @@ class AsyncWahaClient:
         self.auth = AuthApi(self._http)
         self.api_keys = ApiKeysApi(self._http)
         self.sessions = SessionsApi(self._http)
+        self.sessions_proxy = SessionsProxyApi(self._http)
+        self.proxy = ProxyApi(self._http)
         self.profile = ProfileApi(self._http)
         self.chatting = ChattingApi(self._http)
         self.chats = ChatsApi(self._http)

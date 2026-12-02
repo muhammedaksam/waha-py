@@ -778,6 +778,350 @@ class SessionsApi:
             return response.text
 
 
+class SessionsProxyApi:
+    """API Controller for SessionsProxy."""
+
+    def __init__(self, http_client: WahaHttpClient) -> None:
+        self._http = http_client
+
+    def info(self, session: str, **kwargs: Any) -> Any:
+        """Get the session proxy"""
+        url = f"/api/sessions/{session}/proxy/info"
+        request_kwargs = {}
+        request_kwargs.update(kwargs)
+        response = self._http.request("POST", url, **request_kwargs)
+        try:
+            return response.json()
+        except Exception:
+            return response.text
+
+    async def a_info(self, session: str, **kwargs: Any) -> Any:
+        """Get the session proxy (async)"""
+        url = f"/api/sessions/{session}/proxy/info"
+        request_kwargs = {}
+        request_kwargs.update(kwargs)
+        response = await self._http.arequest("POST", url, **request_kwargs)
+        try:
+            return response.json()
+        except Exception:
+            return response.text
+
+    def connect(self, session: str, payload: Optional[Union[dict[str, Any], Any]] = None, **kwargs: Any) -> Any:
+        """Check the proxy is reachable"""
+        url = f"/api/sessions/{session}/proxy/probe/connect"
+        request_kwargs = {}
+        if payload is not None:
+            request_kwargs["json"] = (
+                payload
+                if isinstance(payload, dict)
+                else (payload.model_dump() if hasattr(payload, "model_dump") else payload)
+            )
+        request_kwargs.update(kwargs)
+        response = self._http.request("POST", url, **request_kwargs)
+        try:
+            return response.json()
+        except Exception:
+            return response.text
+
+    async def a_connect(self, session: str, payload: Optional[Union[dict[str, Any], Any]] = None, **kwargs: Any) -> Any:
+        """Check the proxy is reachable (async)"""
+        url = f"/api/sessions/{session}/proxy/probe/connect"
+        request_kwargs = {}
+        if payload is not None:
+            request_kwargs["json"] = (
+                payload
+                if isinstance(payload, dict)
+                else (payload.model_dump() if hasattr(payload, "model_dump") else payload)
+            )
+        request_kwargs.update(kwargs)
+        response = await self._http.arequest("POST", url, **request_kwargs)
+        try:
+            return response.json()
+        except Exception:
+            return response.text
+
+    def http(self, session: str, payload: Optional[Union[dict[str, Any], Any]] = None, **kwargs: Any) -> Any:
+        """Check a website is reachable through the proxy"""
+        url = f"/api/sessions/{session}/proxy/probe/http"
+        request_kwargs = {}
+        if payload is not None:
+            request_kwargs["json"] = (
+                payload
+                if isinstance(payload, dict)
+                else (payload.model_dump() if hasattr(payload, "model_dump") else payload)
+            )
+        request_kwargs.update(kwargs)
+        response = self._http.request("POST", url, **request_kwargs)
+        try:
+            return response.json()
+        except Exception:
+            return response.text
+
+    async def a_http(self, session: str, payload: Optional[Union[dict[str, Any], Any]] = None, **kwargs: Any) -> Any:
+        """Check a website is reachable through the proxy (async)"""
+        url = f"/api/sessions/{session}/proxy/probe/http"
+        request_kwargs = {}
+        if payload is not None:
+            request_kwargs["json"] = (
+                payload
+                if isinstance(payload, dict)
+                else (payload.model_dump() if hasattr(payload, "model_dump") else payload)
+            )
+        request_kwargs.update(kwargs)
+        response = await self._http.arequest("POST", url, **request_kwargs)
+        try:
+            return response.json()
+        except Exception:
+            return response.text
+
+    def exit_ip(self, session: str, payload: Optional[Union[dict[str, Any], Any]] = None, **kwargs: Any) -> Any:
+        """Check the exit IP of the proxy"""
+        url = f"/api/sessions/{session}/proxy/probe/exit-ip"
+        request_kwargs = {}
+        if payload is not None:
+            request_kwargs["json"] = (
+                payload
+                if isinstance(payload, dict)
+                else (payload.model_dump() if hasattr(payload, "model_dump") else payload)
+            )
+        request_kwargs.update(kwargs)
+        response = self._http.request("POST", url, **request_kwargs)
+        try:
+            return response.json()
+        except Exception:
+            return response.text
+
+    async def a_exit_ip(self, session: str, payload: Optional[Union[dict[str, Any], Any]] = None, **kwargs: Any) -> Any:
+        """Check the exit IP of the proxy (async)"""
+        url = f"/api/sessions/{session}/proxy/probe/exit-ip"
+        request_kwargs = {}
+        if payload is not None:
+            request_kwargs["json"] = (
+                payload
+                if isinstance(payload, dict)
+                else (payload.model_dump() if hasattr(payload, "model_dump") else payload)
+            )
+        request_kwargs.update(kwargs)
+        response = await self._http.arequest("POST", url, **request_kwargs)
+        try:
+            return response.json()
+        except Exception:
+            return response.text
+
+    def websocket(self, session: str, payload: Optional[Union[dict[str, Any], Any]] = None, **kwargs: Any) -> Any:
+        """Check the proxy keeps a WebSocket connection open"""
+        url = f"/api/sessions/{session}/proxy/probe/websocket"
+        request_kwargs = {}
+        if payload is not None:
+            request_kwargs["json"] = (
+                payload
+                if isinstance(payload, dict)
+                else (payload.model_dump() if hasattr(payload, "model_dump") else payload)
+            )
+        request_kwargs.update(kwargs)
+        response = self._http.request("POST", url, **request_kwargs)
+        try:
+            return response.json()
+        except Exception:
+            return response.text
+
+    async def a_websocket(
+        self, session: str, payload: Optional[Union[dict[str, Any], Any]] = None, **kwargs: Any
+    ) -> Any:
+        """Check the proxy keeps a WebSocket connection open (async)"""
+        url = f"/api/sessions/{session}/proxy/probe/websocket"
+        request_kwargs = {}
+        if payload is not None:
+            request_kwargs["json"] = (
+                payload
+                if isinstance(payload, dict)
+                else (payload.model_dump() if hasattr(payload, "model_dump") else payload)
+            )
+        request_kwargs.update(kwargs)
+        response = await self._http.arequest("POST", url, **request_kwargs)
+        try:
+            return response.json()
+        except Exception:
+            return response.text
+
+
+class ProxyApi:
+    """API Controller for Proxy."""
+
+    def __init__(self, http_client: WahaHttpClient) -> None:
+        self._http = http_client
+
+    def info(self, payload: Optional[Union[dict[str, Any], Any]] = None, **kwargs: Any) -> Any:
+        """Get the proxy URL"""
+        url = "/api/proxy/info"
+        request_kwargs = {}
+        if payload is not None:
+            request_kwargs["json"] = (
+                payload
+                if isinstance(payload, dict)
+                else (payload.model_dump() if hasattr(payload, "model_dump") else payload)
+            )
+        request_kwargs.update(kwargs)
+        response = self._http.request("POST", url, **request_kwargs)
+        try:
+            return response.json()
+        except Exception:
+            return response.text
+
+    async def a_info(self, payload: Optional[Union[dict[str, Any], Any]] = None, **kwargs: Any) -> Any:
+        """Get the proxy URL (async)"""
+        url = "/api/proxy/info"
+        request_kwargs = {}
+        if payload is not None:
+            request_kwargs["json"] = (
+                payload
+                if isinstance(payload, dict)
+                else (payload.model_dump() if hasattr(payload, "model_dump") else payload)
+            )
+        request_kwargs.update(kwargs)
+        response = await self._http.arequest("POST", url, **request_kwargs)
+        try:
+            return response.json()
+        except Exception:
+            return response.text
+
+    def connect(self, payload: Optional[Union[dict[str, Any], Any]] = None, **kwargs: Any) -> Any:
+        """Check the proxy is reachable"""
+        url = "/api/proxy/probe/connect"
+        request_kwargs = {}
+        if payload is not None:
+            request_kwargs["json"] = (
+                payload
+                if isinstance(payload, dict)
+                else (payload.model_dump() if hasattr(payload, "model_dump") else payload)
+            )
+        request_kwargs.update(kwargs)
+        response = self._http.request("POST", url, **request_kwargs)
+        try:
+            return response.json()
+        except Exception:
+            return response.text
+
+    async def a_connect(self, payload: Optional[Union[dict[str, Any], Any]] = None, **kwargs: Any) -> Any:
+        """Check the proxy is reachable (async)"""
+        url = "/api/proxy/probe/connect"
+        request_kwargs = {}
+        if payload is not None:
+            request_kwargs["json"] = (
+                payload
+                if isinstance(payload, dict)
+                else (payload.model_dump() if hasattr(payload, "model_dump") else payload)
+            )
+        request_kwargs.update(kwargs)
+        response = await self._http.arequest("POST", url, **request_kwargs)
+        try:
+            return response.json()
+        except Exception:
+            return response.text
+
+    def http(self, payload: Optional[Union[dict[str, Any], Any]] = None, **kwargs: Any) -> Any:
+        """Check a website is reachable through the proxy"""
+        url = "/api/proxy/probe/http"
+        request_kwargs = {}
+        if payload is not None:
+            request_kwargs["json"] = (
+                payload
+                if isinstance(payload, dict)
+                else (payload.model_dump() if hasattr(payload, "model_dump") else payload)
+            )
+        request_kwargs.update(kwargs)
+        response = self._http.request("POST", url, **request_kwargs)
+        try:
+            return response.json()
+        except Exception:
+            return response.text
+
+    async def a_http(self, payload: Optional[Union[dict[str, Any], Any]] = None, **kwargs: Any) -> Any:
+        """Check a website is reachable through the proxy (async)"""
+        url = "/api/proxy/probe/http"
+        request_kwargs = {}
+        if payload is not None:
+            request_kwargs["json"] = (
+                payload
+                if isinstance(payload, dict)
+                else (payload.model_dump() if hasattr(payload, "model_dump") else payload)
+            )
+        request_kwargs.update(kwargs)
+        response = await self._http.arequest("POST", url, **request_kwargs)
+        try:
+            return response.json()
+        except Exception:
+            return response.text
+
+    def exit_ip(self, payload: Optional[Union[dict[str, Any], Any]] = None, **kwargs: Any) -> Any:
+        """Check the exit IP of the proxy"""
+        url = "/api/proxy/probe/exit-ip"
+        request_kwargs = {}
+        if payload is not None:
+            request_kwargs["json"] = (
+                payload
+                if isinstance(payload, dict)
+                else (payload.model_dump() if hasattr(payload, "model_dump") else payload)
+            )
+        request_kwargs.update(kwargs)
+        response = self._http.request("POST", url, **request_kwargs)
+        try:
+            return response.json()
+        except Exception:
+            return response.text
+
+    async def a_exit_ip(self, payload: Optional[Union[dict[str, Any], Any]] = None, **kwargs: Any) -> Any:
+        """Check the exit IP of the proxy (async)"""
+        url = "/api/proxy/probe/exit-ip"
+        request_kwargs = {}
+        if payload is not None:
+            request_kwargs["json"] = (
+                payload
+                if isinstance(payload, dict)
+                else (payload.model_dump() if hasattr(payload, "model_dump") else payload)
+            )
+        request_kwargs.update(kwargs)
+        response = await self._http.arequest("POST", url, **request_kwargs)
+        try:
+            return response.json()
+        except Exception:
+            return response.text
+
+    def websocket(self, payload: Optional[Union[dict[str, Any], Any]] = None, **kwargs: Any) -> Any:
+        """Check the proxy keeps a WebSocket connection open"""
+        url = "/api/proxy/probe/websocket"
+        request_kwargs = {}
+        if payload is not None:
+            request_kwargs["json"] = (
+                payload
+                if isinstance(payload, dict)
+                else (payload.model_dump() if hasattr(payload, "model_dump") else payload)
+            )
+        request_kwargs.update(kwargs)
+        response = self._http.request("POST", url, **request_kwargs)
+        try:
+            return response.json()
+        except Exception:
+            return response.text
+
+    async def a_websocket(self, payload: Optional[Union[dict[str, Any], Any]] = None, **kwargs: Any) -> Any:
+        """Check the proxy keeps a WebSocket connection open (async)"""
+        url = "/api/proxy/probe/websocket"
+        request_kwargs = {}
+        if payload is not None:
+            request_kwargs["json"] = (
+                payload
+                if isinstance(payload, dict)
+                else (payload.model_dump() if hasattr(payload, "model_dump") else payload)
+            )
+        request_kwargs.update(kwargs)
+        response = await self._http.arequest("POST", url, **request_kwargs)
+        try:
+            return response.json()
+        except Exception:
+            return response.text
+
+
 class ProfileApi:
     """API Controller for Profile."""
 

@@ -1627,6 +1627,74 @@ class ChattingApi:
         except Exception:
             return response.text
 
+    def send_pix_key(self, payload: Optional[Union[dict[str, Any], Any]] = None, **kwargs: Any) -> Any:
+        """Send a PIX key (interactive)"""
+        url = "/api/send/pix/key"
+        request_kwargs = {}
+        if payload is not None:
+            request_kwargs["json"] = (
+                payload
+                if isinstance(payload, dict)
+                else (payload.model_dump() if hasattr(payload, "model_dump") else payload)
+            )
+        request_kwargs.update(kwargs)
+        response = self._http.request("POST", url, **request_kwargs)
+        try:
+            return response.json()
+        except Exception:
+            return response.text
+
+    async def a_send_pix_key(self, payload: Optional[Union[dict[str, Any], Any]] = None, **kwargs: Any) -> Any:
+        """Send a PIX key (interactive) (async)"""
+        url = "/api/send/pix/key"
+        request_kwargs = {}
+        if payload is not None:
+            request_kwargs["json"] = (
+                payload
+                if isinstance(payload, dict)
+                else (payload.model_dump() if hasattr(payload, "model_dump") else payload)
+            )
+        request_kwargs.update(kwargs)
+        response = await self._http.arequest("POST", url, **request_kwargs)
+        try:
+            return response.json()
+        except Exception:
+            return response.text
+
+    def send_pix_charge(self, payload: Optional[Union[dict[str, Any], Any]] = None, **kwargs: Any) -> Any:
+        """Send a PIX charge (interactive)"""
+        url = "/api/send/pix/charge"
+        request_kwargs = {}
+        if payload is not None:
+            request_kwargs["json"] = (
+                payload
+                if isinstance(payload, dict)
+                else (payload.model_dump() if hasattr(payload, "model_dump") else payload)
+            )
+        request_kwargs.update(kwargs)
+        response = self._http.request("POST", url, **request_kwargs)
+        try:
+            return response.json()
+        except Exception:
+            return response.text
+
+    async def a_send_pix_charge(self, payload: Optional[Union[dict[str, Any], Any]] = None, **kwargs: Any) -> Any:
+        """Send a PIX charge (interactive) (async)"""
+        url = "/api/send/pix/charge"
+        request_kwargs = {}
+        if payload is not None:
+            request_kwargs["json"] = (
+                payload
+                if isinstance(payload, dict)
+                else (payload.model_dump() if hasattr(payload, "model_dump") else payload)
+            )
+        request_kwargs.update(kwargs)
+        response = await self._http.arequest("POST", url, **request_kwargs)
+        try:
+            return response.json()
+        except Exception:
+            return response.text
+
     def forward_message(self, payload: Optional[Union[dict[str, Any], Any]] = None, **kwargs: Any) -> Any:
         """POST /api/forwardMessage"""
         url = "/api/forwardMessage"
@@ -3028,6 +3096,28 @@ class StatusApi:
 
     def __init__(self, http_client: WahaHttpClient) -> None:
         self._http = http_client
+
+    def get_status_privacy(self, session: str, **kwargs: Any) -> Any:
+        """Get status privacy"""
+        url = f"/api/{session}/status/privacy"
+        request_kwargs = {}
+        request_kwargs.update(kwargs)
+        response = self._http.request("GET", url, **request_kwargs)
+        try:
+            return response.json()
+        except Exception:
+            return response.text
+
+    async def a_get_status_privacy(self, session: str, **kwargs: Any) -> Any:
+        """Get status privacy (async)"""
+        url = f"/api/{session}/status/privacy"
+        request_kwargs = {}
+        request_kwargs.update(kwargs)
+        response = await self._http.arequest("GET", url, **request_kwargs)
+        try:
+            return response.json()
+        except Exception:
+            return response.text
 
     def send_text_status(
         self, session: str, payload: Optional[Union[dict[str, Any], Any]] = None, **kwargs: Any
